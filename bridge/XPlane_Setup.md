@@ -120,4 +120,4 @@ The USB HID axis and button mappings are identical for both versions:
 ## 5. Running the Bridge (v1.0 Only)
 
 - **v1.0:** Start the Python bridge script to receive telemetry data and exchange autopilot values with X-Plane 11.
-- **v2.0:** No bridge script needed — once powered and connected to Wi-Fi, the ESP32-S3 exchanges UDP packets directly with X-Plane 11[cite: 5].
+- **v2.0:** No bridge script needed — once powered and connected to Wi-Fi, the ESP32-S3 exchanges UDP packets directly with X-Plane 11.
