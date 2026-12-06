@@ -35,7 +35,7 @@ flowchart TB
 
     ENC_V2 --> ESP32
     ESP32 <-->|"Wi-Fi / UDP"| WIFI
-    ESP32 <-->|"UART (GPIO16/GPIO17: AP / Gear State)"| RP2040
+    ESP32 <-->|"UART (AP / Gear State)"| RP2040
     SAT_ALL <-->|"Satellite Interfaces"| RP2040
     RP2040 -->|"Native USB HID"| USB_HID
 ```
