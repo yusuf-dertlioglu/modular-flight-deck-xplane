@@ -24,7 +24,7 @@ flowchart TB
     end
 
     subgraph RP["Existing Central Board (RP2040)"]
-        RP2040["RP2040 (USB HID + UART via GPIO16/GPIO17)"]
+        RP2040["RP2040 (USB HID + UART)"]
         SAT_ALL["Center, Left & Right Satellite Boards"]
     end
 
