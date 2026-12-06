@@ -2,3 +2,7 @@
 build/
 *-backups/
 libs/
+managed_components/
+sdkconfig
+sdkconfig.old
+.cache/
