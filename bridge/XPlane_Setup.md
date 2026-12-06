@@ -37,7 +37,7 @@ This guide covers the X-Plane 11 configuration for both hardware/firmware genera
 2. **Configure X-Plane PC IP Address:**
    Open `modular-flight-deck-xplane/firmware/esp32-s3-v2-display/main/xplane_net.c` and update `XP_PC_IP` with the local IP address of the PC running X-Plane 11:
    ```c
-   #define XP_PC_IP "192.168.178.40"
+   #define XP_PC_IP "192.168.178.xxx"
    ```
 
 3. **Find the ESP32-S3 IP Address:**
