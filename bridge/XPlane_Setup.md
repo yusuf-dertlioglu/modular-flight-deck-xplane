@@ -55,10 +55,10 @@ In X-Plane 11, go to **Settings → Data Output**, enable **Network via UDP**, a
 
 - **v1.0 (Local Python Bridge):**
   - **IP Address:** `127.0.0.1`
-  - **Port:** `49000`
+  - **Port:** `49001`
 - **v2.0 (ESP32-S3 Display over Wi-Fi):**
   - **IP Address:** `<ESP32-S3 IP from ESP-IDF Monitor>` (e.g. `192.168.178.xxx`)
-  - **Port:** `49000`
+  - **Port:** `49001`
 
 Enable **Network via UDP** for the following indices:
 
