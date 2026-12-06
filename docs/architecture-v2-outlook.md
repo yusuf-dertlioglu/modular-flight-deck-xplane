@@ -47,7 +47,7 @@ For initial bring-up, the Hosyond ESP32-S3 module is wired to the existing hardw
 - Adapter & Cabling: A small board carrying the rotary encoder plugs into the TFT display's female header (in order to use the Pico's GPIO16 and GPIO17 as a UART interface) and has two soldered 4-wire cables: one connects to the display's UART interface, and the other connects to a display header with 2 GPIO pins, GND, and 3.3V for the encoder.
 - Power Supply in Current Test Setup: The Pico remains connected to the PC via USB as before, while the ESP32-S3 display is powered separately via a **5V power supply** (VBUS on the Pico was not accessible in this setup).
 - Open Power Test: Verify whether the **5V line on the display's UART connector** supplies enough current for the ESP32-S3 display in normal operation so a separate USB cable/power supply is no longer needed later.
-<img src="media/v2-testing.jpg" alt="Testing v2.0" width="650">
+<img src="../media/v2-testing.jpg" alt="Testing v2.0" width="650">
 
 ## Testing & Bring-Up Notes
 
