@@ -1,18 +1,18 @@
 # v2.0-beta Architecture, Wired Prototype Plan & Testing
 
-This document outlines the **v2.0-beta** architecture, the wired prototype test setup built on existing hardware, and test results/observations from bring-up[cite: 6].
+This document outlines the **v2.0-beta** architecture, the wired prototype test setup built on existing hardware, and test results/observations from bring-up.
 
 ---
 
 ## Architecture Overview & Key Differences from v1.0
 
-The underlying hardware topology of the satellite boards (Center, Left, and Right) remains the same as in **v1.0**, while display, UI/encoder handling, and simulator network communication move to an integrated display controller[cite: 6]:
+The underlying hardware topology of the satellite boards (Center, Left, and Right) remains the same as in **v1.0**, while display, UI/encoder handling, and simulator network communication move to an integrated display controller:
 
 - Integrated Display Module: A Hosyond display module with an integrated ESP32-S3 replaces the standalone resistive TFT + HR2046 touch setup driven directly by the RP2040[cite: 6].
 - Rotary Encoder on ESP32-S3: The rotary encoder is mounted on a small adapter board that plugs onto the TFT display's female header and connects via a 4-wire harness to the display's header (2 GPIO pins, GND, and 3.3V) rather than being routed directly on the RP2040 board; the encoder pushbutton is planned to remain unconnected.
 - RP2040 Role Reduction & UART Link: Because the display's SPI interface is no longer used on the RP2040 side, **GPIO16** and **GPIO17** on the Pico are repurposed as a UART interface to the ESP32-S3 display module. The RP2040 focuses on USB HID flight controls while forwarding toggle/key state information over UART where needed.
-- Wi-Fi Telemetry & Autopilot Sync on ESP32-S3: The ESP32-S3 receives telemetry directly over Wi-Fi and exchanges autopilot commands/values over Wi-Fi with X-Plane 11 (no Python bridge or XPC plugin required)[cite: 5, 6].
-- Flexible Autopilot Button Path: Autopilot buttons can either be sent directly as UDP commands from the ESP32-S3 to X-Plane 11 or forwarded over UART to the Pico to be emitted as USB HID key presses[cite: 6].
+- Wi-Fi Telemetry & Autopilot Sync on ESP32-S3: The ESP32-S3 receives telemetry directly over Wi-Fi and exchanges autopilot commands/values over Wi-Fi with X-Plane 11 (no Python bridge or XPC plugin required).
+- Flexible Autopilot Button Path: Autopilot buttons can either be sent directly as UDP commands from the ESP32-S3 to X-Plane 11 or forwarded over UART to the Pico to be emitted as USB HID key presses.
 
 ### v2.0-beta Block Diagram
 
@@ -42,7 +42,7 @@ flowchart TB
 
 ## Wired Prototype Test Setup
 
-For initial bring-up, the Hosyond ESP32-S3 module is wired to the existing hardware setup without ordering a new PCB revision first[cite: 6]:
+For initial bring-up, the Hosyond ESP32-S3 module is wired to the existing hardware setup without ordering a new PCB revision first:
 
 - Adapter & Cabling: A small board carrying the rotary encoder plugs into the TFT display's female header (in order to use the Pico's GPIO16 and GPIO17 as a UART interface) and has two soldered 4-wire cables: one connects to the display's UART interface, and the other connects to a display header with 2 GPIO pins, GND, and 3.3V for the encoder.
 - Power Supply in Current Test Setup: The Pico remains connected to the PC via USB as before, while the ESP32-S3 display is powered separately via a **5V power supply** (VBUS on the Pico was not accessible in this setup).
@@ -51,7 +51,7 @@ For initial bring-up, the Hosyond ESP32-S3 module is wired to the existing hardw
 
 ## Testing & Bring-Up Notes
 
-Observations from testing the wired prototype with `rp2040-v2-hid-only` and `esp32-s3-v2-display`[cite: 6]:
+Observations from testing the wired prototype with `rp2040-v2-hid-only` and `esp32-s3-v2-display`:
 
 - Display Readability & Viewing Angles: The Hosyond display's viewing angles make reading telemetry data and adjusting autopilot settings noticeably more comfortable than the previous TFT panel.
 - Update Rate: While v1.0 reached at most **2 FPS** due to limited display-update compute throughput, the ESP32-S3 display reaches up to **5 FPS** over Wi-Fi/UDP.
