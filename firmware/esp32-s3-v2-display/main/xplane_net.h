@@ -4,8 +4,8 @@
 #include "esp_err.h"
 #include "datastruct.h"
 
-#define WIFI_SSID "FRITZ!Box 6660 Cable FM"
-#define WIFI_PASS "77174136747912462102"
+#define WIFI_SSID "ENTER ROUTER NAME"
+#define WIFI_PASS "ENTER PASSWORD"
 
 typedef struct {
     float airspeed;
